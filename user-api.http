@@ -1,0 +1,29 @@
+### Create User
+POST http://localhost:8081/api/users
+Content-Type: application/json
+
+{
+  "name": "Rahul",
+  "email": "rahul.new@gmail.com",
+  "phone": "9876543210",
+  "age": 25,
+  "monthlyIncome": 45000.00
+}
+
+### Get User
+GET http://localhost:8081/api/users/1
+
+### Get All Users
+GET http://localhost:8081/api/users
+
+### Update User
+PUT http://localhost:8081/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Rahul",
+  "email": "rahul.new@gmail.com",
+  "phone": "9876543210",
+  "age": 25,
+  "monthlyIncome": 60000.00
+}
