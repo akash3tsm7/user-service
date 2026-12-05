@@ -1,4 +1,4 @@
-package com.akash.user_service.user.entity;
+package com.akash.user_service.entity;
 
 
 import jakarta.persistence.*;

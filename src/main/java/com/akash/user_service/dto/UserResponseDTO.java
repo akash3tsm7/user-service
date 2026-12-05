@@ -1,4 +1,4 @@
-package com.akash.user_service.user.dto;
+package com.akash.user_service.dto;
 
 import java.math.BigDecimal;
 

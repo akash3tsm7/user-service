@@ -1,26 +1,27 @@
-package com.akash.user_service.user.service;
+package com.akash.user_service.service.impl;
 
-import com.akash.user_service.user.api.UserModuleApi;
-import com.akash.user_service.user.api.UserProfile;
-import com.akash.user_service.user.dto.UserRequestDTO;
-import com.akash.user_service.user.dto.UserResponseDTO;
-import com.akash.user_service.user.entity.User;
-import com.akash.user_service.user.exception.EmailAlreadyExistsException;
-import com.akash.user_service.user.exception.UserNotFoundException;
-import com.akash.user_service.user.repository.UserRepository;
+import com.akash.user_service.service.UserService;
+import com.akash.user_service.dto.UserProfile;
+import com.akash.user_service.dto.UserRequestDTO;
+import com.akash.user_service.dto.UserResponseDTO;
+import com.akash.user_service.entity.User;
+import com.akash.user_service.exception.EmailAlreadyExistsException;
+import com.akash.user_service.exception.UserNotFoundException;
+import com.akash.user_service.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class UserService implements UserModuleApi {
+public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository){
+    public UserServiceImpl(UserRepository userRepository){
         this.userRepository = userRepository;
     }
 
+    @Override
     public UserResponseDTO createUser(UserRequestDTO requestDTO){
 
         if(userRepository.existsByEmail(requestDTO.getEmail())) {
@@ -34,6 +35,7 @@ public class UserService implements UserModuleApi {
         return convertToResponseDTO(savedUser);
     }
 
+    @Override
     public UserResponseDTO getUserById(Long id){
 
         User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException("User not found with ID: " + id));
@@ -41,6 +43,7 @@ public class UserService implements UserModuleApi {
         return convertToResponseDTO(user);
     }
 
+    @Override
     public List<UserResponseDTO> getAllUsers() {
 
         return userRepository.findAll()
@@ -49,6 +52,7 @@ public class UserService implements UserModuleApi {
                 .toList();
     }
 
+    @Override
     public UserResponseDTO updateUser(Long id, UserRequestDTO requestDTO) {
 
         User user = userRepository.findById(id)
@@ -70,6 +74,7 @@ public class UserService implements UserModuleApi {
 
     }
 
+    @Override
     public void deleteUser(Long id) {
 
         User user = userRepository.findById(id)

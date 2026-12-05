@@ -1,10 +1,10 @@
-package com.akash.user_service.user.controller;
+package com.akash.user_service.controller;
 
-import com.akash.user_service.user.api.UserProfile;
-import com.akash.user_service.user.dto.UserRequestDTO;
-import com.akash.user_service.user.dto.UserResponseDTO;
-import com.akash.user_service.user.entity.User;
-import com.akash.user_service.user.service.UserService;
+import com.akash.user_service.dto.UserProfile;
+import com.akash.user_service.dto.UserRequestDTO;
+import com.akash.user_service.dto.UserResponseDTO;
+import com.akash.user_service.service.UserService;
+import com.akash.user_service.service.impl.UserServiceImpl;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

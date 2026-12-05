@@ -1,4 +1,4 @@
-package com.akash.user_service.user.exception;
+package com.akash.user_service.exception;
 
 public class EmailAlreadyExistsException extends RuntimeException {
 

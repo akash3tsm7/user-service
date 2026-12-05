@@ -1,6 +1,6 @@
-package com.akash.user_service.user.repository;
+package com.akash.user_service.repository;
 
-import com.akash.user_service.user.entity.User;
+import com.akash.user_service.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> {
