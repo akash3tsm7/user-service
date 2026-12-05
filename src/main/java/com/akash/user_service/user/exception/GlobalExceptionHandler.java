@@ -1,13 +1,13 @@
 package com.akash.user_service.user.exception;
 
-//import com.akash.loan_application.loan.exception.LoanAlreadyEvaluatedException;
-//import com.akash.loan_application.loan.exception.LoanNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.stream.Collectors;
 
@@ -53,20 +53,17 @@ public class GlobalExceptionHandler {
                 .body(error);
     }
 
-//    @ExceptionHandler(LoanNotFoundException.class)
-//    public ResponseEntity<ErrorResponse> handleLoanNotFound(LoanNotFoundException ex) {
-//
-//        ErrorResponse error = new ErrorResponse(HttpStatus.NOT_FOUND.value(), ex.getMessage());
-//
-//        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-//    }
-//
-//    @ExceptionHandler(LoanAlreadyEvaluatedException.class)
-//    public ResponseEntity<ErrorResponse> handleLoanAlreadyEvaluated(
-//            LoanAlreadyEvaluatedException ex) {
-//
-//        ErrorResponse error = new ErrorResponse(HttpStatus.CONFLICT.value(), ex.getMessage());
-//
-//        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
-//    }
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleUnreadableBody(HttpMessageNotReadableException ex) {
+        ErrorResponse error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(),
+                "Malformed request body or invalid field value.");
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        ErrorResponse error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(),
+                "Invalid value for parameter: " + ex.getName());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
 }
