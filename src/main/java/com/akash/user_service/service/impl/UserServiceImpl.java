@@ -1,5 +1,6 @@
 package com.akash.user_service.service.impl;
 
+import com.akash.user_service.mapper.UserMapper;
 import com.akash.user_service.service.UserService;
 import com.akash.user_service.dto.UserProfile;
 import com.akash.user_service.dto.UserRequestDTO;
@@ -16,9 +17,11 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
-    public UserServiceImpl(UserRepository userRepository){
+    public UserServiceImpl(UserRepository userRepository, UserMapper userMapper) {
         this.userRepository = userRepository;
+        this.userMapper = userMapper;
     }
 
     @Override
@@ -28,11 +31,11 @@ public class UserServiceImpl implements UserService {
             throw new EmailAlreadyExistsException("Email already exists: " + requestDTO.getEmail());
         }
 
-        User user = new User(requestDTO.getName(), requestDTO.getEmail(), requestDTO.getPhone(), requestDTO.getAge(), requestDTO.getMonthlyIncome());
+        User user = userMapper.toEntity(requestDTO);
 
         User savedUser = userRepository.save(user);
 
-        return convertToResponseDTO(savedUser);
+        return userMapper.toResponse(savedUser);
     }
 
     @Override
@@ -40,16 +43,13 @@ public class UserServiceImpl implements UserService {
 
         User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException("User not found with ID: " + id));
 
-        return convertToResponseDTO(user);
+        return userMapper.toResponse(user);
     }
 
     @Override
     public List<UserResponseDTO> getAllUsers() {
 
-        return userRepository.findAll()
-                .stream()
-                .map(this::convertToResponseDTO)
-                .toList();
+        return userMapper.toResponseList(userRepository.findAll());
     }
 
     @Override
@@ -62,15 +62,11 @@ public class UserServiceImpl implements UserService {
             throw new EmailAlreadyExistsException("Email already exists: " + requestDTO.getEmail());
         }
 
-        user.setName(requestDTO.getName());
-        user.setEmail(requestDTO.getEmail());
-        user.setPhone(requestDTO.getPhone());
-        user.setAge(requestDTO.getAge());
-        user.setMonthlyIncome(requestDTO.getMonthlyIncome());
+        userMapper.updateEntity(requestDTO, user);
 
         User updatedUser = userRepository.save(user);
 
-        return convertToResponseDTO(updatedUser);
+        return userMapper.toResponse(updatedUser);
 
     }
 
@@ -83,16 +79,11 @@ public class UserServiceImpl implements UserService {
         userRepository.delete(user);
     }
 
-    private UserResponseDTO convertToResponseDTO(User user){
-
-        return new UserResponseDTO(user.getId(), user.getName(), user.getEmail(), user.getPhone(), user.getAge(), user.getMonthlyIncome());
-    }
-
     @Override
     public UserProfile getUserProfile(Long userId) {
 
         UserResponseDTO user = getUserById(userId);
 
-        return new UserProfile(user.getId(), user.getAge(), user.getMonthlyIncome());
+        return userMapper.toProfile(user);
     }
 }

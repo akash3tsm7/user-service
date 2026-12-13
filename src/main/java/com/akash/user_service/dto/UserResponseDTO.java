@@ -1,46 +1,31 @@
 package com.akash.user_service.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
 import java.math.BigDecimal;
 
+@Getter
+@AllArgsConstructor
+@Schema(description = "A stored user")
 public class UserResponseDTO {
 
+    @Schema(example = "1")
     private Long id;
+
+    @Schema(example = "Akash")
     private String name;
+
+    @Schema(example = "akash@example.com")
     private String email;
+
+    @Schema(example = "9999999999")
     private String phone;
+
+    @Schema(example = "22")
     private Integer age;
+
+    @Schema(example = "50000.00")
     private BigDecimal monthlyIncome;
-
-    public UserResponseDTO(Long id, String name, String email, String phone, Integer age, BigDecimal monthlyIncome) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.phone = phone;
-        this.age = age;
-        this.monthlyIncome = monthlyIncome;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public Integer getAge() {
-        return age;
-    }
-
-    public BigDecimal getMonthlyIncome() {
-        return monthlyIncome;
-    }
 }

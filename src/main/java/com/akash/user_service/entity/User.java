@@ -2,35 +2,42 @@ package com.akash.user_service.entity;
 
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "users")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Setter
     @Column(nullable = false, length = 100)
     private String name;
 
+    @Setter
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
+    @Setter
     @Column(length = 20)
     private String phone;
 
+    @Setter
     @Column(nullable = false)
     private Integer age;
 
+    @Setter
     @Column(name = "monthly_income", nullable = false, precision = 12, scale = 2)
     private BigDecimal monthlyIncome;
-
-    protected User(){
-
-    }
 
     public User(String name, String email, String phone, Integer age, BigDecimal monthlyIncome) {
         this.name = name;
@@ -39,49 +46,4 @@ public class User {
         this.age = age;
         this.monthlyIncome = monthlyIncome;
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public Integer getAge() {
-        return age;
-    }
-
-    public void setAge(Integer age) {
-        this.age = age;
-    }
-
-    public BigDecimal getMonthlyIncome() {
-        return monthlyIncome;
-    }
-
-    public void setMonthlyIncome(BigDecimal monthlyIncome) {
-        this.monthlyIncome = monthlyIncome;
-    }
-
 }

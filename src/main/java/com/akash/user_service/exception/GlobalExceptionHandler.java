@@ -1,6 +1,5 @@
 package com.akash.user_service.exception;
 
-import com.akash.user_service.dto.ErrorResponse;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

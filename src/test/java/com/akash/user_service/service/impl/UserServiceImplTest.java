@@ -6,10 +6,12 @@ import com.akash.user_service.dto.UserResponseDTO;
 import com.akash.user_service.entity.User;
 import com.akash.user_service.exception.EmailAlreadyExistsException;
 import com.akash.user_service.exception.UserNotFoundException;
+import com.akash.user_service.mapper.UserMapper;
 import com.akash.user_service.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mapstruct.factory.Mappers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -34,7 +36,7 @@ class UserServiceImplTest {
 
     @BeforeEach
     void setUp() {
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, Mappers.getMapper(UserMapper.class));
     }
 
     private static UserRequestDTO request(String name, String email) {
