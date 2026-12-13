@@ -4,16 +4,18 @@ Spring Boot microservice that owns user data. It was extracted from the original
 
 - **Port:** 8081
 - **Database:** MySQL, `user_service_db`
-- **Stack:** Java 25, Spring Boot 4.2.0, Spring Web MVC, Spring Data JPA (Hibernate), Bean Validation, MySQL
+- **Stack:** Java 25, Spring Boot 4.2.0, Spring Web MVC, Spring Data JPA (Hibernate), Bean Validation, Lombok, MapStruct, springdoc-openapi (Swagger UI), MySQL
 
 ## Package layout
 
 ```
 com.akash.user_service
+├── config       OpenApiConfig (Swagger / OpenAPI metadata)
 ├── controller   UserController
-├── dto          UserRequestDTO, UserResponseDTO, UserProfile, ErrorResponse
+├── dto          UserRequestDTO, UserResponseDTO, UserProfile
 ├── entity       User
-├── exception    UserNotFoundException, EmailAlreadyExistsException, GlobalExceptionHandler
+├── exception    UserNotFoundException, EmailAlreadyExistsException, ErrorResponse, GlobalExceptionHandler
+├── mapper       UserMapper (MapStruct)
 ├── repository   UserRepository
 └── service      UserService (interface)
     └── impl     UserServiceImpl
@@ -85,9 +87,35 @@ curl -X POST http://localhost:8081/api/users \
 | 404 | user not found |
 | 409 | email already exists |
 
-More requests are in `user-api.http`.
+## API docs (Swagger)
+
+With the service running:
+
+- Swagger UI: <http://localhost:8081/swagger-ui.html>
+- OpenAPI JSON: <http://localhost:8081/v3/api-docs>
+
+Every endpoint can be tried from Swagger UI ("Try it out"), and the possible response codes are listed per endpoint.
+
+## Code conventions
+
+- **Lombok** removes boilerplate: `@Getter`/`@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor`. `User` has a `protected` no-args constructor for JPA and no setter on `id`. Records are left as they are.
+- **MapStruct** generates `UserMapperImpl` at compile time (entity to DTO, DTO to entity, in-place update, and the `UserProfile` view), so there is no hand-written conversion code in the service.
+- **Springdoc** annotations (`@Tag`, `@Operation`, `@ApiResponse`, `@Schema`) document the API.
+
+## Tests
+
+```bash
+./mvnw test
+```
+
+Tests run on in-memory H2, so no MySQL or environment variables are needed. They cover:
+
+- the service logic with Mockito (including the real generated mapper)
+- the repository (`@DataJpaTest`)
+- the controller, validation and error handling (`@WebMvcTest`)
+- the full API end to end (`@SpringBootTest` with MockMvc)
 
 ## Design notes
 
 - The user table is private to this service. `loan-application` never touches it and only calls the REST API.
-- Deleting a user does not cascade to loans, because they live in a different service and database. This is a known trade-off of splitting the monolith.
+- Deleting a user does not cascade to loans, because they live in a different service and database. This is a known trade-off of splitting the monolith; a soft delete would be the usual next step.
